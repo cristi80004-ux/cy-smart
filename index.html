@@ -2,161 +2,182 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CY Smart</title>
 
-  <title>CY Smart AI</title>
+<style>
+* {
+  box-sizing: border-box;
+}
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #080808;
-      color: #ffffff;
-    }
+header {
+  background: #000;
+  border-bottom: 2px solid #1769ff;
+  padding: 20px;
+  font-size: 25px;
+  font-weight: bold;
+}
 
-    header {
-      padding: 22px;
-      background: #000000;
-      border-bottom: 2px solid #1769ff;
-      font-size: 26px;
-      font-weight: bold;
-      color: #ffffff;
-    }
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+}
 
-    main {
-      max-width: 650px;
-      margin: 65px auto;
-      padding: 20px;
-      text-align: center;
-    }
+h1 {
+  text-align: center;
+  font-size: 32px;
+}
 
-    h1 {
-      font-size: 38px;
-      color: #ffffff;
-    }
+.subtitle {
+  text-align: center;
+  color: #aaa;
+}
 
-    .subtitle {
-      color: #cccccc;
-    }
+#chat {
+  margin-top: 30px;
+  min-height: 280px;
+  padding: 15px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 15px;
+}
 
-    .chat {
-      margin-top: 35px;
-      padding: 22px;
-      background: #151515;
-      border: 1px solid #1769ff;
-      border-radius: 18px;
-    }
+.message {
+  max-width: 85%;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
 
-    input {
-      width: 100%;
-      padding: 16px;
-      border: 1px solid #1769ff;
-      border-radius: 12px;
-      background: #000000;
-      color: #ffffff;
-      font-size: 16px;
-      outline: none;
-    }
+.user {
+  margin-left: auto;
+  background: #1769ff;
+  color: white;
+}
 
-    input::placeholder {
-      color: #aaaaaa;
-    }
+.ai {
+  margin-right: auto;
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+}
 
-    button {
-      margin-top: 12px;
-      padding: 14px 25px;
-      border: 0;
-      border-radius: 12px;
-      background: #1769ff;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
 
-    button:hover {
-      background: #0050d5;
-    }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: #111;
+  border: 1px solid #1769ff;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+}
 
-    #answer {
-      margin-top: 20px;
-      color: #ffffff;
-      overflow-wrap: anywhere;
-    }
+button {
+  padding: 14px 18px;
+  background: #1769ff;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    footer {
-      text-align: center;
-      color: #aaaaaa;
-      padding: 25px;
-      border-top: 1px solid #333333;
-    }
-  </style>
+button:hover {
+  background: #0050d5;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    CY Smart
-  </header>
+<header>CY Smart</header>
 
-  <main>
+<main>
+  <h1>CY Smart AI</h1>
 
-    <h1>The intelligence of the future.</h1>
+  <p class="subtitle">
+    The intelligence of the future.
+  </p>
 
-    <p class="subtitle">
+  <div id="chat">
+    <div class="message ai">
       Salut! Eu sunt CY Smart. Cu ce te pot ajuta?
-    </p>
-
-    <div class="chat">
-
-      <input
-        id="message"
-        type="text"
-        placeholder="Scrie un mesaj..."
-      >
-
-      <button onclick="sendMessage()">
-        Trimite
-      </button>
-
-      <p id="answer"></p>
-
     </div>
+  </div>
 
-  </main>
+  <div class="input-area">
+    <input
+      id="message"
+      type="text"
+      placeholder="Scrie un mesaj..."
+    >
 
-  <footer>
-    CY Smart © 2026
-  </footer>
+    <button onclick="sendMessage()">
+      Trimite
+    </button>
+  </div>
+</main>
 
-  <script>
-    function sendMessage() {
-      const input = document.getElementById("message");
-      const answer = document.getElementById("answer");
+<footer>
+  CY Smart © 2026
+</footer>
 
-      if (!input.value.trim()) {
-        answer.textContent = "Scrie un mesaj mai întâi!";
-        return;
-      }
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const chat = document.getElementById("chat");
 
-      answer.textContent = "Mesajul tău: " + input.value;
+  const text = input.value.trim();
 
-      input.value = "";
-    }
+  if (!text) {
+    return;
+  }
 
-    document.getElementById("message").addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        sendMessage();
-      }
-    });
-  </script>
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = text;
+
+  chat.appendChild(userMessage);
+
+  const aiMessage = document.createElement("div");
+  aiMessage.className = "message ai";
+  aiMessage.textContent = "Am primit mesajul tău: " + text;
+
+  chat.appendChild(aiMessage);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("message").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+</script>
 
 </body>
 </html>
-
-
