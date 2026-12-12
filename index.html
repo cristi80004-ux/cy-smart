@@ -1,14 +1,92 @@
-CY Smart is an artificial intelligence platform designed to make technology simple, useful, and accessible to everyone.
 
-CY Smart will offer:
-
-- AI-powered conversations.
-- Romanian, English, and Russian languages.
-- A friendly AI personality.
-- A masculine voice.
-- Fast and helpful answers.
-- A modern and easy-to-use interface.
-
-Our mission is to build an intelligent assistant for the future.
-
-CY Smart – The intelligence of the future.
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CY Smart AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+header {
+  padding: 22px;
+  background: #151f3b;
+  font-size: 26px;
+  font-weight: bold;
+  color: #70a5ff;
+}
+main {
+  max-width: 650px;
+  margin: 65px auto;
+  padding: 20px;
+  text-align: center;
+}
+h1 { font-size: 38px; }
+.subtitle { color: #aab7d5; }
+.chat {
+  margin-top: 35px;
+  padding: 22px;
+  background: #182443;
+  border-radius: 18px;
+}
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #40527b;
+  border-radius: 12px;
+  background: #0e1730;
+  color: white;
+  font-size: 16px;
+}
+button {
+  margin-top: 12px;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 12px;
+  background: #3978ff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+#answer {
+  margin-top: 20px;
+  color: #a9c5ff;
+}
+footer {
+  text-align: center;
+  color: #7786a8;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+<header>🤖 CY Smart</header>
+<main>
+  <h1>The intelligence of the future.</h1>
+  <p class="subtitle">Salut! Eu sunt CY Smart. Cu ce te pot ajuta?</p>
+  <div class="chat">
+    <input id="message" placeholder="Scrie un mesaj...">
+    <button onclick="sendMessage()">Trimite</button>
+    <p id="answer"></p>
+  </div>
+</main>
+<footer>CY Smart © 2026</footer>
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const answer = document.getElementById("answer");
+  if (!input.value.trim()) {
+    answer.textContent = "Scrie un mesaj mai întâi!";
+    return;
+  }
+  answer.textContent = "Mesajul tău: " + input.value;
+  input.value = "";
+}
+</script>
+</body>
+</html>
