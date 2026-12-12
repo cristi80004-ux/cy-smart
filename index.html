@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>CY Smart AI</title>
 
   <style>
@@ -14,16 +15,17 @@
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
+      background: #080808;
+      color: #ffffff;
     }
 
     header {
       padding: 22px;
-      background: #151f3b;
+      background: #000000;
+      border-bottom: 2px solid #1769ff;
       font-size: 26px;
       font-weight: bold;
-      color: #70a5ff;
+      color: #ffffff;
     }
 
     main {
@@ -35,27 +37,34 @@
 
     h1 {
       font-size: 38px;
+      color: #ffffff;
     }
 
     .subtitle {
-      color: #aab7d5;
+      color: #cccccc;
     }
 
     .chat {
       margin-top: 35px;
       padding: 22px;
-      background: #182443;
+      background: #151515;
+      border: 1px solid #1769ff;
       border-radius: 18px;
     }
 
     input {
       width: 100%;
       padding: 16px;
-      border: 1px solid #40527b;
+      border: 1px solid #1769ff;
       border-radius: 12px;
-      background: #0e1730;
-      color: white;
+      background: #000000;
+      color: #ffffff;
       font-size: 16px;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #aaaaaa;
     }
 
     button {
@@ -63,35 +72,40 @@
       padding: 14px 25px;
       border: 0;
       border-radius: 12px;
-      background: #3978ff;
-      color: white;
+      background: #1769ff;
+      color: #ffffff;
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
     }
 
     button:hover {
-      background: #245bd0;
+      background: #0050d5;
     }
 
     #answer {
       margin-top: 20px;
-      color: #a9c5ff;
+      color: #ffffff;
+      overflow-wrap: anywhere;
     }
 
     footer {
       text-align: center;
-      color: #7786a8;
+      color: #aaaaaa;
       padding: 25px;
+      border-top: 1px solid #333333;
     }
   </style>
 </head>
 
 <body>
 
-  <header>🤖 CY Smart</header>
+  <header>
+    CY Smart
+  </header>
 
   <main>
+
     <h1>The intelligence of the future.</h1>
 
     <p class="subtitle">
@@ -113,6 +127,7 @@
       <p id="answer"></p>
 
     </div>
+
   </main>
 
   <footer>
@@ -133,6 +148,12 @@
 
       input.value = "";
     }
+
+    document.getElementById("message").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    });
   </script>
 
 </body>
